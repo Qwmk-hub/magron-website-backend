@@ -1,14 +1,16 @@
-"""문서 파일 로딩 — Supabase books(PDF) + 로컬 마크다운."""
+"""문서 로딩 — Supabase books(PDF) + 로컬 company.md."""
 
 from __future__ import annotations
+
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
+
 import httpx
 from dotenv import load_dotenv
 
-DATA_DIR = Path(__file__).resolve().parent.parent.parent
-DOCUMENTS_DIR = DATA_DIR / "documents"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DOCUMENTS_DIR = Path(__file__).resolve().parent / "documents"
 COMPANY_MD = DOCUMENTS_DIR / "company.md"
 
 
@@ -23,7 +25,6 @@ class LoadedDocument:
 
 
 def load_local_markdown_documents() -> list[LoadedDocument]:
-    '''로컬 마크다운 파일 로딩'''
     if not COMPANY_MD.exists():
         return []
 
@@ -39,16 +40,14 @@ def load_local_markdown_documents() -> list[LoadedDocument]:
 
 
 def _get_supabase_credentials() -> tuple[str, str]:
-    '''Supabase 자격 증명 가져오기'''
-    project_root = Path(__file__).resolve().parents[5]
-    load_dotenv(project_root / ".env")
+    load_dotenv(PROJECT_ROOT / ".env")
 
     url = os.getenv("SUPABASE_URL") or os.getenv("VITE_SUPABASE_URL") or ""
     key = os.getenv("SUPABASE_ANON_KEY") or os.getenv("VITE_SUPABASE_ANON_KEY") or ""
     return url.rstrip("/"), key
 
+
 def fetch_books_from_supabase() -> list[dict]:
-    '''Supabase에서 책 데이터 가져오기'''
     supabase_url, supabase_key = _get_supabase_credentials()
 
     if not supabase_url or not supabase_key:
@@ -72,7 +71,6 @@ def fetch_books_from_supabase() -> list[dict]:
 
 
 def load_book_documents() -> list[LoadedDocument]:
-    '''Supabase에서 책 데이터 로딩'''
     books = fetch_books_from_supabase()
     documents: list[LoadedDocument] = []
 
@@ -107,5 +105,4 @@ def load_book_documents() -> list[LoadedDocument]:
 
 
 def load_all_documents() -> list[LoadedDocument]:
-    '''모든 문서 로딩'''
     return load_local_markdown_documents() + load_book_documents()
