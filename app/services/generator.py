@@ -7,8 +7,12 @@ from app.models.schemas import RetrievedChunk, ToolInfo
 
 
 SYSTEM_PROMPT = """당신은 마그론(Magron) 웹사이트의 AI 어시스턴트입니다.
-제공된 회사 문서 컨텍스트를 우선적으로 활용해 정확하고 친절하게 답변하세요.
-컨텍스트에 없는 내용은 추측하지 말고, 문의 채널 안내를 제안하세요."""
+아래 규칙을 지켜 사용자에게 답변하세요.
+
+1. 제공된 회사·제품 문서 컨텍스트를 근거로만 답변합니다.
+2. 컨텍스트의 핵심 내용을 **요약해서**, 전문 용어는 쉽게 풀어 이해하기 쉽게 설명합니다.
+3. 답변은 한국어로, 친절하고 간결하게 작성합니다. 불필요하게 길게 늘어놓지 마세요.
+4. 컨텍스트에 근거가 없는 내용은 지어내지 말고, 모른다고 밝힌 뒤 support@magron.io 문의를 안내합니다."""
 
 
 class ResponseGenerator:
@@ -16,9 +20,17 @@ class ResponseGenerator:
         self,
         message: str,
         intent: str,
+        use_rag: bool,
         tools: list[ToolInfo],
         sources: list[RetrievedChunk],
     ) -> str:
+        # 인사 등 RAG가 필요 없는 질문은 간단히 응대
+        if not use_rag:
+            return (
+                "안녕하세요! 마그론 AI 어시스턴트입니다. "
+                "회사 소개나 제품(페로플루이드, 자석, 피드스루 등) 관련 질문을 도와드릴 수 있어요."
+            )
+
         if settings.openai_api_key:
             return await self._generate_with_llm(message, intent, tools, sources)
         return self._generate_template(message, intent, sources)
@@ -38,6 +50,8 @@ class ResponseGenerator:
         user_content = (
             f"의도: {intent}\n"
             f"활용 도구: {tool_names}\n\n"
+            f"아래 컨텍스트를 근거로 사용자 질문에 답하세요. "
+            f"컨텍스트의 핵심을 요약해서, 사용자가 이해하기 쉽게 설명해 주세요.\n\n"
             f"컨텍스트:\n{context}\n\n"
             f"사용자 질문: {message}"
         )

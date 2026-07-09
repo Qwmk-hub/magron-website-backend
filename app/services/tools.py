@@ -53,16 +53,3 @@ class ToolService:
                 )
             )
         return selected
-
-    def get_rag_sources(self, tools: list[ToolInfo]) -> list[str]:
-        sources: set[str] = set()
-        for tool in tools:
-            if tool.name == "company_rag":
-                sources.update(["about", "team"])
-            elif tool.name == "product_rag":
-                sources.add("products")
-            elif tool.name == "faq_rag":
-                sources.add("faq")
-            elif tool.name == "contact_handler":
-                sources.add("contact")
-        return list(sources) if sources else ["about", "products", "faq"]

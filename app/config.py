@@ -1,8 +1,4 @@
-from pathlib import Path
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
-BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class Settings(BaseSettings):
@@ -17,8 +13,7 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5173"
 
-    rag_top_k: int = 3
-    company_data_dir: Path = BASE_DIR / "app" / "data" / "company"
+    rag_top_k: int = 5
 
     @property
     def cors_origin_list(self) -> list[str]:

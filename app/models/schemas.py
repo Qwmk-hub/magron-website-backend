@@ -20,6 +20,8 @@ class ChatResponse(BaseModel):
     reply: str
     intent: str
     confidence: float
+    is_company_info: bool
+    route: str
     tools: list[ToolInfo]
     sources: list[RetrievedChunk]
     session_id: str | None = None

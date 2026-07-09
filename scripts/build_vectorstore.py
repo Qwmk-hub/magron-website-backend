@@ -1,7 +1,6 @@
 """FAISS 벡터스토어 빌드 스크립트."""
 
 from __future__ import annotations
-
 import sys
 import warnings
 from pathlib import Path
