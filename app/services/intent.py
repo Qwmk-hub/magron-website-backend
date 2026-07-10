@@ -8,7 +8,7 @@ class IntentResult:
     intent: str
     confidence: float
     is_company_info: bool
-    use_rag: bool
+    use_documents: bool  # 인사가 아닌 지식형 질문이면 문서 요약을 수행
 
 
 INTENT_KEYWORDS: dict[str, list[str]] = {
@@ -55,8 +55,8 @@ INTENT_KEYWORDS: dict[str, list[str]] = {
     "general": [],
 }
 
-# 인사(greeting)를 제외한 나머지는 문서 검색(RAG)이 필요한 지식형 질문으로 본다.
-NON_RAG_INTENTS = {"greeting"}
+# 인사(greeting)를 제외한 나머지는 문서 요약이 필요한 지식형 질문으로 본다.
+NON_DOCUMENT_INTENTS = {"greeting"}
 
 
 class IntentService:
@@ -72,12 +72,12 @@ class IntentService:
                 scores[intent] = hits / len(keywords)
 
         if not scores:
-            # 키워드 매칭이 없어도 일반 질문일 수 있으므로 RAG는 수행한다.
+            # 키워드 매칭이 없어도 일반 질문일 수 있으므로 문서 요약은 수행한다.
             return IntentResult(
                 intent="general",
                 confidence=0.5,
                 is_company_info=False,
-                use_rag=True,
+                use_documents=True,
             )
 
         best_intent = max(scores, key=scores.get)
@@ -85,5 +85,5 @@ class IntentService:
             intent=best_intent,
             confidence=min(scores[best_intent] + 0.3, 1.0),
             is_company_info=best_intent == "company_info",
-            use_rag=best_intent not in NON_RAG_INTENTS,
+            use_documents=best_intent not in NON_DOCUMENT_INTENTS,
         )

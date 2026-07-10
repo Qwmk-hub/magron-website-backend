@@ -6,7 +6,7 @@ from app.config import settings
 
 app = FastAPI(
     title="Magron Chatbot API",
-    description="RAG 기반 웹사이트 챗봇 백엔드",
+    description="문서 요약 기반 웹사이트 챗봇 백엔드",
     version="0.1.0",
 )
 
@@ -19,8 +19,3 @@ app.add_middleware(
 )
 
 app.include_router(chat_router, prefix="/api")
-
-
-@app.get("/health")
-async def health() -> dict[str, str]:
-    return {"status": "ok"}

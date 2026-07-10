@@ -14,18 +14,18 @@ class Tool:
 
 TOOL_REGISTRY: list[Tool] = [
     Tool(
-        name="company_rag",
-        description="회사 소개·연혁·비전 등 내부 문서 검색",
+        name="company_docs",
+        description="회사 소개·연혁·비전 등 내부 문서 요약",
         intents=["company_info", "general", "greeting"],
     ),
     Tool(
-        name="product_rag",
-        description="제품·서비스·요금 관련 문서 검색",
+        name="product_docs",
+        description="제품·서비스·요금 관련 문서 요약",
         intents=["product_inquiry", "general"],
     ),
     Tool(
-        name="faq_rag",
-        description="자주 묻는 질문(FAQ) 문서 검색",
+        name="faq_docs",
+        description="자주 묻는 질문(FAQ) 문서 요약",
         intents=["support", "product_inquiry", "general"],
     ),
     Tool(
@@ -47,8 +47,8 @@ class ToolService:
         if not selected:
             selected.append(
                 ToolInfo(
-                    name="company_rag",
-                    description="기본 회사 문서 검색",
+                    name="company_docs",
+                    description="기본 회사 문서 요약",
                     used=True,
                 )
             )

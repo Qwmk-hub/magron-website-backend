@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/c/Users/admin/miniconda3/envs/magron/python.exe -X utf8 scripts/build_vectorstore.py)",
+      "Bash(rmdir scripts *)",
+      "Bash(python -m py_compile main.py app/config.py app/core/pipeline.py app/services/documents.py app/services/generator.py app/services/intent.py app/services/tools.py app/data/loader.py app/models/schemas.py app/api/routes/chat.py)",
+      "Bash(python -m pip install -r requirements.txt --quiet)",
+      "Bash(python -c \"import fastapi, uvicorn, pydantic, pydantic_settings, httpx, dotenv; print\\('all deps OK'\\)\")",
+      "Bash(curl -s -X POST http://127.0.0.1:8123/api/chat -H 'Content-Type: application/json; charset=utf-8' --data-binary @__TRACKED_VAR__/req.json -o __TRACKED_VAR__/resp.json -w 'HTTP %{http_code}\\\\n')",
+      "Bash(PYTHONUTF8=1 python -c ' *)",
+      "Bash(grep -rn \"support@magron.io\" . --include=*.py --include=*.md)",
+      "Bash(python -m py_compile app/services/generator.py)"
+    ]
+  }
+}
