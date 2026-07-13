@@ -9,7 +9,12 @@
       "Bash(curl -s -X POST http://127.0.0.1:8123/api/chat -H 'Content-Type: application/json; charset=utf-8' --data-binary @__TRACKED_VAR__/req.json -o __TRACKED_VAR__/resp.json -w 'HTTP %{http_code}\\\\n')",
       "Bash(PYTHONUTF8=1 python -c ' *)",
       "Bash(grep -rn \"support@magron.io\" . --include=*.py --include=*.md)",
-      "Bash(python -m py_compile app/services/generator.py)"
+      "Bash(python -m py_compile app/services/generator.py)",
+      "Bash(python -c \"import redis\")",
+      "Bash(python -m py_compile app/core/error.py app/core/redis_client.py app/core/rate_limit.py app/api/routes/chat.py main.py)",
+      "Bash(pip install *)",
+      "Bash(python -c \"import main; print\\('APP IMPORT OK'\\); print\\([r.path for r in main.app.routes if 'chat' in r.path]\\)\")",
+      "Bash(python -c ' *)"
     ]
   }
 }
