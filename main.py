@@ -19,7 +19,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Magron Chatbot API",
-    description="문서 요약 기반 웹사이트 챗봇 백엔드",
+    description="마그론 회사 챗봇 백엔드",
     version="0.1.0",
     lifespan=lifespan,
 )
