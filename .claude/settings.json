@@ -14,7 +14,20 @@
       "Bash(python -m py_compile app/core/error.py app/core/redis_client.py app/core/rate_limit.py app/api/routes/chat.py main.py)",
       "Bash(pip install *)",
       "Bash(python -c \"import main; print\\('APP IMPORT OK'\\); print\\([r.path for r in main.app.routes if 'chat' in r.path]\\)\")",
-      "Bash(python -c ' *)"
+      "Bash(python -c ' *)",
+      "Bash(docker compose *)",
+      "Bash(ls \"/c/Program Files/Docker/Docker/Docker Desktop.exe\" 2>/dev/null && echo \"FOUND\" || echo \"NOT FOUND\")",
+      "Read(//c/Program Files/Docker/Docker/**)",
+      "PowerShell(Start-Process \"C:\\\\Program Files\\\\Docker\\\\Docker\\\\Docker Desktop.exe\")",
+      "Bash(docker info *)",
+      "Bash(docker version *)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 6379 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { $p = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue; \"PID $\\($_.OwningProcess\\) : $\\($p.ProcessName\\) : $\\($p.Path\\)\" })",
+      "Bash(curl -sv --max-time 8 http://127.0.0.1:8000/health)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { $p = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue; \"PID $\\($_.OwningProcess\\) : $\\($p.ProcessName\\)\" })",
+      "Bash(curl -s --max-time 90 -o /tmp/chatresp.json -w \"status=%{http_code}\\\\n\" -X POST http://127.0.0.1:8000/api/chat -H \"Content-Type: application/json\" -H \"Origin: http://localhost:5173\" -d '{\"message\":\"마그론은 어떤 회사인가요?\"}')",
+      "Bash(curl -s --max-time 90 -w \"\\\\nstatus=%{http_code}\\\\n\" -X POST http://127.0.0.1:8000/api/chat -H \"Content-Type: application/json\" -H \"Origin: http://localhost:5173\" -d '{\"message\":\"마그론은 어떤 회사인가요?\"}')",
+      "Bash(curl -s --max-time 120 -w '\\\\nstatus=%{http_code}\\\\n' -X POST http://127.0.0.1:8000/api/chat -H 'Content-Type: application/json' -H 'Origin: http://localhost:5173' --data-binary @__TRACKED_VAR__/body.json -o __TRACKED_VAR__/resp.json)",
+      "Bash(docker compose exec -T api python -c ' *)"
     ]
   }
 }

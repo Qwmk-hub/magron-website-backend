@@ -34,4 +34,11 @@ app.add_middleware(
 
 register_error_handlers(app)
 
+
+@app.get("/health")
+async def health() -> dict[str, str]:
+    # Railway 헬스체크용. Redis 연결은 lifespan 에서 이미 검증하므로 여기선 확인하지 않는다.
+    return {"status": "ok"}
+
+
 app.include_router(chat_router, prefix="/api")

@@ -11,7 +11,8 @@ class Settings(BaseSettings):
     openai_api_key: str | None = None
     openai_model: str = "gpt-4o-mini"
 
-    cors_origins: str = "http://localhost:5173"
+    # 운영 프론트엔드 오리진. 로컬 개발 시 CORS_ORIGINS 로 덮어쓴다.
+    cors_origins: str = "https://magron-website.magron.workers.dev"
 
     # 레이트 리밋 (IP 기준). Docker Compose 서비스명 `redis` 기준.
     # 로컬에서 직접 띄울 때는 REDIS_URL=redis://localhost:6379/0 으로 덮어쓴다.
