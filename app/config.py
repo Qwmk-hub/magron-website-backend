@@ -12,7 +12,9 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4o-mini"
 
     # 운영 프론트엔드 오리진. 로컬 개발 시 CORS_ORIGINS 로 덮어쓴다.
-    cors_origins: str = "https://magron-website.magron.workers.dev"
+    # GitHub Pages 는 오리진이 사용자 도메인까지다. 레포 경로(/magron-project-frontend/)는
+    # Origin 헤더에 포함되지 않으므로 넣으면 안 된다.
+    cors_origins: str = "https://qwmk-hub.github.io"
 
     # 레이트 리밋 (IP 기준). Docker Compose 서비스명 `redis` 기준.
     # 로컬에서 직접 띄울 때는 REDIS_URL=redis://localhost:6379/0 으로 덮어쓴다.
